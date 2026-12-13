@@ -8,4 +8,8 @@ package mlkem_pkg;
     localparam int INV2    = 1665;
     localparam int MUL_LAT = 4;   
     localparam int BF_LAT  = MUL_LAT + 2;
+    localparam int MODE_CT = 0;
+    localparam int MODE_GS = 1;
+    localparam int ZETA_N  = 128;   
+    localparam int ZETA_AW = 7;    
 endpackage
