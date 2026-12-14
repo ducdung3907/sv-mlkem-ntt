@@ -1,0 +1,6 @@
+/sim
+*.vcd
+*.vvp
+/results/
+__pycache__/
+*.py[cod]
