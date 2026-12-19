@@ -4,7 +4,7 @@ module tb_ntt_addr_gen;
     logic clk = 0;
     logic rst_n, start, mode, valid, done;
     logic [ADDR_W-1:0] addr_a, addr_b;
-    logic [COEFF_W-1:0] zeta_idx;
+    logic [ZETA_AW-1:0] zeta_idx;
 
     always #5 clk = ~clk;
     ntt_addr_gen dut (.*);
@@ -30,7 +30,7 @@ module tb_ntt_addr_gen;
                 $fatal(1, "bad trace row %0d", n);
             if (stage != n/128 || index != n%128 || valid !== 1'b1 ||
                 done !== (n == 895) || addr_a !== ADDR_W'(a) ||
-                addr_b !== ADDR_W'(b) || zeta_idx !== COEFF_W'(z) ||
+                addr_b !== ADDR_W'(b) || zeta_idx !== ZETA_AW'(z) ||
                 ((^addr_a) ^ (^addr_b)) !== 1'b1)
                 $fatal(1, "GS=%b stage=%0d index=%0d got (%0d,%0d,%0d) valid=%b done=%b expected (%0d,%0d,%0d)",
                        gs, stage, index, addr_a, addr_b, zeta_idx, valid, done, a, b, z);

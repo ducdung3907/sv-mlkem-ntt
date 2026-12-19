@@ -11,7 +11,8 @@ module tb_ntt_datapath;
     logic [ADDR_W-1:0] addr_a, addr_b, host_addr;
     logic [ADDR_W-1:0] wa [0:WB-1], wb [0:WB-1];
     logic [WB-1:0] active;
-    logic [COEFF_W-1:0] host_wdata, host_rdata, zeta_idx, zeta;
+    logic [COEFF_W-1:0] host_wdata, host_rdata, zeta;
+    logic [ZETA_AW-1:0] zeta_idx;
     logic [COEFF_W-1:0] a, b, x, y, half_x, half_y;
     logic [COEFF_W-1:0] samples [0:N-1], forward [0:N-1];
     int writes;
@@ -20,7 +21,7 @@ module tb_ntt_datapath;
     ntt_addr_gen gen (.clk(clk), .rst_n(rst_n), .start(start), .mode(mode),
                       .valid(valid), .addr_a(addr_a), .addr_b(addr_b),
                       .zeta_idx(zeta_idx), .done(done));
-    ntt_zeta_rom rom (.clk(clk), .addr(zeta_idx[ZETA_AW-1:0]), .x(zeta));
+    ntt_zeta_rom rom (.clk(clk), .addr(zeta_idx), .x(zeta));
     ntt_coeff_ram ram (
         .clk(clk), .rd_en(valid), .rd_addr_a(addr_a), .rd_addr_b(addr_b),
         .rd_data_a(a), .rd_data_b(b), .wr_en(wr_en),

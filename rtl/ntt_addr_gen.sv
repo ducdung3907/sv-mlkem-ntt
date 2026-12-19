@@ -9,7 +9,7 @@ module ntt_addr_gen
     output logic               valid,
     output logic [ADDR_W-1:0]  addr_a,
     output logic [ADDR_W-1:0]  addr_b,
-    output logic [COEFF_W-1:0] zeta_idx,
+    output logic [ZETA_AW-1:0] zeta_idx,
     output logic               done
 );
 
@@ -71,7 +71,7 @@ module ntt_addr_gen
                     valid    <= 1'b1;
                     addr_a   <= addr_a_next;
                     addr_b   <= addr_b_next;
-                    zeta_idx <= COEFF_W'(zeta_idx_next);
+                    zeta_idx <= zeta_idx_next;
 
                     if (last_tuple) begin
                         done  <= 1'b1;

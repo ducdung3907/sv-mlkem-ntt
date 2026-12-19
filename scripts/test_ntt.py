@@ -17,6 +17,7 @@ CASES = {
     "coeff_ram": ["coeff_ram"],
     "addr_gen": ["addr_gen"],
     "datapath": BF + ["div2", "addr_gen", "coeff_ram", "zeta_rom"],
+    "core": BF + ["div2", "addr_gen", "coeff_ram", "zeta_rom", "core"],
 }
 
 
@@ -24,7 +25,7 @@ def run(name, sim, full):
     top = "tb_ntt_" + ("modmul" if name == "nonpipe" else name)
     directory = ROOT / "results" / name
     directory.mkdir(parents=True, exist_ok=True)
-    generator = {"addr_gen": "trace", "datapath": "gen_vectors"}.get(name)
+    generator = {"addr_gen": "trace", "datapath": "gen_vectors", "core": "gen_vectors"}.get(name)
     if generator:
         subprocess.run([sys.executable, "-B", f"model/{generator}.py"], cwd=ROOT, check=True)
     files = ["rtl/mlkem_pkg.sv", *(f"rtl/ntt_{m}.sv" for m in CASES[name]), f"tb/{top}.sv"]
