@@ -8,3 +8,4 @@ rtl/ntt_addr_gen.sv
 rtl/ntt_coeff_ram.sv
 rtl/ntt_zeta_rom.sv
 rtl/ntt_core.sv
+rtl/ntt_basemul.sv

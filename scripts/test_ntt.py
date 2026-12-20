@@ -10,6 +10,7 @@ CASES = {
     "modadd": ["modadd"],
     "modsub": ["modsub"],
     "div2": ["div2"],
+    "basemul": ["modadd", "modsub", "modmul", "basemul"],
     "modmul": ["modmul"],
     "nonpipe": ["modmul_nonpipe"],
     "butterfly": BF,
