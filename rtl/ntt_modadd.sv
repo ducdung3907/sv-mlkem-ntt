@@ -9,6 +9,6 @@ module ntt_modadd
 
     always_comb begin
         sum = {1'b0, a} + {1'b0, b};
-        x = (sum >= Q) ? COEFF_W'(sum - Q) : sum[COEFF_W-1:0];
+        x = (sum >= Q_EXT) ? COEFF_W'(sum - Q_EXT) : sum[COEFF_W-1:0];
     end
 endmodule

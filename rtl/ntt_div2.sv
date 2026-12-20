@@ -5,6 +5,7 @@ module ntt_div2
     output logic [COEFF_W-1:0] x
 );
     always_comb begin
-        x = (a[0] == 1'b0) ? a >> 1 : (a + Q) >> 1;
+        // For odd a, (a + Q) / 2 equals floor(a / 2) + (Q + 1) / 2.
+        x = (a >> 1) + (a[0] ? INV2 : '0);
     end
 endmodule

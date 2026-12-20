@@ -86,7 +86,7 @@ module ntt_core
 
     always_ff @(posedge clk) begin : u_control
         if (!rst_n) begin
-            mode_r    <= 1'b0;
+            mode_r    <= MODE_CT;
             busy      <= 1'b0;
             done      <= 1'b0;
             last_wr_d <= '0;

@@ -24,14 +24,14 @@ module ntt_modmul
     logic v1, v2, v3;
 
     assign pm = (PW+MW)'(prod_s1) * (PW+MW)'(MU_C);
-    assign qq = PW'(qest_s2) * PW'(Q);
+    assign qq = PW'(qest_s2) * PW'(Q_EXT);
 
     always_ff @(posedge clk) begin
         prod_s1 <= a * b;
         prod_s2 <= prod_s1;                     
         qest_s2 <= COEFF_W'(pm >> K);
         r_s3    <= (COEFF_W+1)'(prod_s2 - qq);
-        x       <= (r_s3 >= Q) ? COEFF_W'(r_s3 - Q) : r_s3[COEFF_W-1:0];
+        x       <= (r_s3 >= Q_EXT) ? COEFF_W'(r_s3 - Q_EXT) : r_s3[COEFF_W-1:0];
     end
 
     always_ff @(posedge clk) begin
