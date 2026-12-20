@@ -4,3 +4,15 @@
 /results/
 __pycache__/
 *.py[cod]
+
+# Slang machine-specific overrides and generated builds
+/.slang/local/
+
+# Verilator output and simulator waveforms
+/obj_dir/
+*.fst
+*.vpd
+*.wlf
+
+# Local Python environments
+/.venv/

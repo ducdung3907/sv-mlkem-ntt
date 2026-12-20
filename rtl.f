@@ -1,0 +1,10 @@
+rtl/mlkem_pkg.sv
+rtl/ntt_modadd.sv
+rtl/ntt_modsub.sv
+rtl/ntt_modmul.sv
+rtl/ntt_butterfly.sv
+rtl/ntt_div2.sv
+rtl/ntt_addr_gen.sv
+rtl/ntt_coeff_ram.sv
+rtl/ntt_zeta_rom.sv
+rtl/ntt_core.sv
